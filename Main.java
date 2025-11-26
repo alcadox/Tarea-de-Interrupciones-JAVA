@@ -7,7 +7,7 @@ public class Main {
         
         // instanciamos el scanner en un try con recursos para que se cierre automaticamente
         try (Scanner sc = new Scanner(System.in)) {
-            
+
             System.out.print("Tiempo (opcional): ");
             String tiempo = sc.nextLine();
             
@@ -43,6 +43,14 @@ class Tarea implements Runnable{
     public void run() {
         int contador = 0;
         while (true){
+
+            // aunque no sea posible pillarlo, por si acaso lo ponemos
+            if (Thread.currentThread().isInterrupted()) {
+                System.out.println("Hilo-Interrumpible detecta interrupción mediante isInterrupted()");
+                System.out.println("Hilo-Interrumpible finaliza su ejecución.");
+                return;
+            }
+
             try {
                 contador++;
                 System.out.println("Hilo-Interrumpible trabajando... paso " + contador);
